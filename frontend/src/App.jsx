@@ -132,42 +132,51 @@ export default function App() {
           AI Audit System <span style={{fontSize: '10px', color: 'var(--text-secondary)', marginLeft: '4px', fontWeight: 'normal'}}>v1.0.0</span>
         </div>
 
-        <nav className="sidebar-nav">
-          <a href="#" className={`nav-item ${activeMenu === 'Dashboard' ? 'active' : ''}`} onClick={() => setActiveMenu('Dashboard')}>
-            <Home size={18} /><span>Dashboard</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Tasks' ? 'active' : ''}`} onClick={() => setActiveMenu('Tasks')}>
-            <ClipboardList size={18} /><span>Tasks</span><span className="badge">14</span></a>
-          
-          <div className="nav-group">DISCOVERY</div>
-          <a href="#" className={`nav-item ${activeMenu === 'Use Cases' ? 'active' : ''}`} onClick={() => setActiveMenu('Use Cases')}>
-            <Search size={18} /><span>Use Cases</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Organizational View' ? 'active' : ''}`} onClick={() => setActiveMenu('Organizational View')}>
-            <Grid size={18} /><span>Organizational View</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Vendors' ? 'active' : ''}`} onClick={() => setActiveMenu('Vendors')}>
-            <Users size={18} /><span>Vendors</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Model Inventory' ? 'active' : ''}`} onClick={() => setActiveMenu('Model Inventory')}>
-            <List size={18} /><span>Model Inventory</span></a>
+        <div className="sidebar-section">
+          <a href="#" className={`sidebar-item ${activeMenu === 'Dashboard' ? 'active' : ''}`} onClick={() => setActiveMenu('Dashboard')}>
+            <Home className="sidebar-item-icon" /> Dashboard
+          </a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Tasks' ? 'active' : ''}`} onClick={() => setActiveMenu('Tasks')}>
+            <ClipboardList className="sidebar-item-icon" /> Tasks
+            <span className="sidebar-badge" style={{marginLeft: 'auto'}}>14</span>
+          </a>
+        </div>
 
-          <div className="nav-group">ASSURANCE</div>
-          <a href="#" className={`nav-item ${activeMenu === 'Risk Management' ? 'active' : ''}`} onClick={() => setActiveMenu('Risk Management')}>
-            <ShieldAlert size={18} /><span>Risk Management</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Bias & Fairness' ? 'active' : ''}`} onClick={() => setActiveMenu('Bias & Fairness')}>
-            <Scale size={18} /><span>Bias & Fairness</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Training Registry' ? 'active' : ''}`} onClick={() => setActiveMenu('Training Registry')}>
-            <BookOpen size={18} /><span>Training Registry</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Evidence' ? 'active' : ''}`} onClick={() => { setActiveMenu('Model Inventory'); setActiveTab('Evidence'); fetchLogs(); }}>
-            <FileText size={18} /><span>Evidence</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Reporting' ? 'active' : ''}`} onClick={() => setActiveMenu('Reporting')}>
-            <BarChart2 size={18} /><span>Reporting</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'AI Trust Center' ? 'active' : ''}`} onClick={() => setActiveMenu('AI Trust Center')}>
-            <ShieldCheck size={18} /><span>AI Trust Center</span></a>
+        <div className="sidebar-section">
+          <div className="sidebar-section-title">DISCOVERY</div>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Use Cases' ? 'active' : ''}`} onClick={() => setActiveMenu('Use Cases')}>
+            <Search className="sidebar-item-icon" /> Use Cases</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Organizational View' ? 'active' : ''}`} onClick={() => setActiveMenu('Organizational View')}>
+            <Grid className="sidebar-item-icon" /> Organizational View</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Vendors' ? 'active' : ''}`} onClick={() => setActiveMenu('Vendors')}>
+            <Users className="sidebar-item-icon" /> Vendors</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Model Inventory' ? 'active' : ''}`} onClick={() => setActiveMenu('Model Inventory')}>
+            <List className="sidebar-item-icon" /> Model Inventory</a>
+        </div>
 
-          <div className="nav-group">GOVERNANCE</div>
-          <a href="#" className={`nav-item ${activeMenu === 'Policy Manager' ? 'active' : ''}`} onClick={() => setActiveMenu('Policy Manager')}>
-            <Settings size={18} /><span>Policy Manager</span></a>
-          <a href="#" className={`nav-item ${activeMenu === 'Incident Management' ? 'active' : ''}`} onClick={() => setActiveMenu('Incident Management')}>
-            <FileWarning size={18} /><span>Incident Management</span></a>
-        </nav>
+        <div className="sidebar-section">
+          <div className="sidebar-section-title">ASSURANCE</div>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Risk Management' ? 'active' : ''}`} onClick={() => setActiveMenu('Risk Management')}>
+            <ShieldAlert className="sidebar-item-icon" /> Risk Management</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Bias & Fairness' ? 'active' : ''}`} onClick={() => setActiveMenu('Bias & Fairness')}>
+            <Scale className="sidebar-item-icon" /> Bias & Fairness</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Training Registry' ? 'active' : ''}`} onClick={() => setActiveMenu('Training Registry')}>
+            <BookOpen className="sidebar-item-icon" /> Training Registry</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Evidence' ? 'active' : ''}`} onClick={() => { setActiveMenu('Model Inventory'); setActiveTab('Evidence'); fetchLogs(); }}>
+            <FileText className="sidebar-item-icon" /> Evidence</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Reporting' ? 'active' : ''}`} onClick={() => setActiveMenu('Reporting')}>
+            <BarChart2 className="sidebar-item-icon" /> Reporting</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'AI Trust Center' ? 'active' : ''}`} onClick={() => setActiveMenu('AI Trust Center')}>
+            <ShieldCheck className="sidebar-item-icon" /> AI Trust Center</a>
+        </div>
+
+        <div className="sidebar-section">
+          <div className="sidebar-section-title">GOVERNANCE</div>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Policy Manager' ? 'active' : ''}`} onClick={() => setActiveMenu('Policy Manager')}>
+            <Settings className="sidebar-item-icon" /> Policy Manager</a>
+          <a href="#" className={`sidebar-item ${activeMenu === 'Incident Management' ? 'active' : ''}`} onClick={() => setActiveMenu('Incident Management')}>
+            <FileWarning className="sidebar-item-icon" /> Incident Management</a>
+        </div>
 
         <div style={{marginTop: 'auto'}}>
           <a href="#" className="sidebar-item" style={{borderTop: '1px solid var(--border-color)'}}>
